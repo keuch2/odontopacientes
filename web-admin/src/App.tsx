@@ -11,6 +11,7 @@ import ChairDetailPage from '@/pages/ChairDetailPage'
 import UniversitiesPage from '@/pages/UniversitiesPage'
 import UsersPage from '@/pages/UsersPage'
 import AdsPage from '@/pages/AdsPage'
+import SettingsPage from '@/pages/SettingsPage'
 import Sidebar from '@/components/layout/Sidebar'
 import Header from '@/components/layout/Header'
 import LoadingScreen from '@/components/ui/LoadingScreen'
@@ -71,7 +72,7 @@ function App() {
               <Route path="/reports" element={<div className="text-center py-12"><h1 className="text-2xl font-bold text-slate-900">Reportes</h1><p className="text-slate-600 mt-2">Vista en desarrollo</p></div>} />
               <Route path="/imports" element={<div className="text-center py-12"><h1 className="text-2xl font-bold text-slate-900">Importaciones</h1><p className="text-slate-600 mt-2">Vista en desarrollo</p></div>} />
               <Route path="/notifications" element={<div className="text-center py-12"><h1 className="text-2xl font-bold text-slate-900">Notificaciones</h1><p className="text-slate-600 mt-2">Vista en desarrollo</p></div>} />
-              <Route path="/settings" element={<div className="text-center py-12"><h1 className="text-2xl font-bold text-slate-900">Configuración</h1><p className="text-slate-600 mt-2">Vista en desarrollo</p></div>} />
+              <Route path="/settings" element={<SettingsPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </div>

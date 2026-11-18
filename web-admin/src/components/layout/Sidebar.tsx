@@ -44,7 +44,7 @@ const navigation: NavItem[] = [
 
 const secondaryNavigation: NavItem[] = [
   { name: 'Notificaciones', href: '/notifications', icon: Bell, roles: ['admin', 'coordinador', 'admision', 'alumno'] },
-  { name: 'Configuración', href: '/settings', icon: Settings, roles: ['admin', 'coordinador'] },
+  { name: 'Configuración', href: '/settings', icon: Settings, roles: ['admin'] },
 ]
 
 function classNames(...classes: string[]) {

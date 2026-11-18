@@ -359,6 +359,13 @@ Route::middleware('demo.auth')->group(function () {
         Route::post('/my-assignments/{id}/abandon', [\App\Http\Controllers\Api\AssignmentsController::class, 'abandon']);
     });
 
+    // Servidor de correo (SMTP), solo administradores.
+    Route::middleware('role:admin')->group(function () {
+        Route::get('/settings/mail', [\App\Http\Controllers\Api\MailSettingsController::class, 'show']);
+        Route::put('/settings/mail', [\App\Http\Controllers\Api\MailSettingsController::class, 'update']);
+        Route::post('/settings/mail/test', [\App\Http\Controllers\Api\MailSettingsController::class, 'test'])->middleware('throttle:5,1');
+    });
+
     // Gestión de usuarios: admin sin restricciones; el coordinador solo gestiona
     // alumnos (pantalla Alumnos del web-admin) y nunca puede cambiar roles.
     Route::middleware('role:admin,coordinador')->group(function () {

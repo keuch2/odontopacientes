@@ -66,4 +66,9 @@ return Application::configure(basePath: dirname(__DIR__))
 
             return response()->json(['message' => 'Ocurrió un error inesperado. Intenta nuevamente.'], 500);
         });
-    })->create();
+    })
+    ->booted(function (Application $app) {
+        // El SMTP guardado desde el web-admin reemplaza a MAIL_* al crear el mailer.
+        $app->afterResolving('mail.manager', fn () => \App\Support\MailSettings::apply());
+    })
+    ->create();

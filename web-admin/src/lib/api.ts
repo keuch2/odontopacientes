@@ -286,6 +286,18 @@ export const api = {
       apiClient.get<ApiResponse>('/stats/students-performance'),
   },
 
+  // Configuración del sistema (solo admin)
+  settings: {
+    getMail: () =>
+      apiClient.get<ApiResponse>('/settings/mail'),
+
+    updateMail: (data: Record<string, unknown>) =>
+      apiClient.put<ApiResponse>('/settings/mail', data),
+
+    testMail: (to: string) =>
+      apiClient.post<{ message: string }>('/settings/mail/test', { to }),
+  },
+
   // Búsqueda
   search: (query: string, type?: string) =>
     apiClient.get<ApiResponse>('/search', { 

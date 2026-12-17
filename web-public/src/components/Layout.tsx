@@ -87,6 +87,17 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             Política de privacidad
           </a>
         </p>
+        <p className="mt-1">
+          Desarrollado por{' '}
+          <a
+            href="https://mister.com.py"
+            className="text-brand-turquoise hover:underline"
+            target="_blank"
+            rel="noopener"
+          >
+            Mister Co.
+          </a>
+        </p>
         {user && <p className="mt-1 text-xs text-slate-400">Sesión: {user.email}</p>}
       </footer>
     </div>

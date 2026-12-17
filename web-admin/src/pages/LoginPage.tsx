@@ -165,31 +165,12 @@ export default function LoginPage() {
               </div>
             )}
           </form>
-
-          {/* Demo Credentials */}
-          <div className="mt-6 pt-6 border-t border-slate-200">
-            <p className="text-sm text-slate-600 mb-3">Credenciales de demostración:</p>
-            <div className="grid grid-cols-1 gap-2 text-xs bg-slate-50 p-3 rounded-lg">
-              <div>
-                <strong>Administrador:</strong> admin@demo.test / password
-              </div>
-              <div>
-                <strong>Estudiante:</strong> alumno@demo.test / password
-              </div>
-              <div>
-                <strong>Coordinador:</strong> coordinador@demo.test / password
-              </div>
-            </div>
-          </div>
         </div>
 
         {/* Footer */}
         <div className="text-center text-sm text-slate-500">
           <p>
-            ¿Problemas para acceder? Contacta al{' '}
-            <a href="mailto:admin@demo.test" className="text-primary-600 hover:text-primary-700">
-              administrador
-            </a>
+            ¿Problemas para acceder? Contacta al administrador.
           </p>
         </div>
       </div>

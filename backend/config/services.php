@@ -12,7 +12,7 @@ return [
     |
     */
     'public_site' => [
-        'url' => env('PUBLIC_SITE_URL', 'https://codexpy.com/odontopacientes/app'),
+        'url' => env('PUBLIC_SITE_URL', 'https://odontopacientes.com/app'),
     ],
 
     'bancard' => [

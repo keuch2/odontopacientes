@@ -80,7 +80,7 @@ REQUISITOS
 
 Para usar la aplicación necesitás una cuenta institucional asignada por tu cátedra. Si todavía no tenés cuenta, contactá al coordinador o administrador de tu universidad.
 
-Política de privacidad: https://codexpy.com/odontopacientes/privacidad
+Política de privacidad: https://odontopacientes.com/privacidad
 ```
 
 ---
@@ -99,9 +99,9 @@ odontologia,dental,pacientes,catedra,universidad,odontograma,clinica,FDI,tratami
 
 | Campo | Valor |
 |---|---|
-| URL de soporte | https://codexpy.com/odontopacientes/privacidad |
-| URL de marketing (opcional) | https://codexpy.com/odontopacientes |
-| URL de política de privacidad | https://codexpy.com/odontopacientes/privacidad |
+| URL de soporte | https://odontopacientes.com/privacidad |
+| URL de marketing (opcional) | https://odontopacientes.com |
+| URL de política de privacidad | https://odontopacientes.com/privacidad |
 
 > Nota: el campo "URL de soporte" idealmente debería ser una página específica de soporte/contacto. Si no la tenés, usar la de privacidad temporalmente es aceptado por Apple, pero conviene crear una sección de soporte simple a futuro.
 
@@ -177,7 +177,7 @@ INSTRUCCIONES SUGERIDAS
 
 CONSENTIMIENTO INFORMADO DE PACIENTES
 
-El consentimiento informado de los pacientes es obtenido por la institución académica (cátedra/facultad) antes de la carga de datos en la aplicación. La aplicación documenta esta autorización pero la responsabilidad legal recae en la institución y el alumno tratante, conforme se detalla en la sección 6 de la política de privacidad: https://codexpy.com/odontopacientes/privacidad
+El consentimiento informado de los pacientes es obtenido por la institución académica (cátedra/facultad) antes de la carga de datos en la aplicación. La aplicación documenta esta autorización pero la responsabilidad legal recae en la institución y el alumno tratante, conforme se detalla en la sección 6 de la política de privacidad: https://odontopacientes.com/privacidad
 
 CONTACTO
 
@@ -221,7 +221,7 @@ No necesitás capturas de iPad.
 - [ ] Subtítulo, descripción, promotional text, keywords completados
 - [ ] Categorías Medicina + Educación seleccionadas
 - [ ] Clasificación de edad 17+ (cuestionario completado: información médica frecuente/intensa)
-- [ ] URL de política de privacidad: https://codexpy.com/odontopacientes/privacidad
+- [ ] URL de política de privacidad: https://odontopacientes.com/privacidad
 - [ ] URL de soporte completada
 - [ ] App Privacy: declarado uso de datos de salud, ID, email, nombre, datos de uso
 - [ ] Tracking: declarado "No"

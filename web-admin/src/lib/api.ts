@@ -1,9 +1,9 @@
 import axios from 'axios'
 
-// Configurar base URL de la API - runtime detection
+// En producción la API está en el mismo dominio que el sitio.
 const _host = typeof window !== 'undefined' ? window.location.hostname : ''
-const API_BASE_URL = _host === 'codexpy.com'
-  ? window.location.protocol + '//codexpy.com/odontopacientes/api'
+const API_BASE_URL = /(^|\.)odontopacientes\.com$/.test(_host)
+  ? `${window.location.origin}/api`
   : 'http://localhost/odontopacientes/backend/public/api'
 
 export const apiClient = axios.create({

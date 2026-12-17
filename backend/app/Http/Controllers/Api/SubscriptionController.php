@@ -56,7 +56,7 @@ class SubscriptionController extends Controller
         $charge = $this->bancard->createCharge(
             $amount,
             $currency,
-            url('/odontopacientes/app/plan')
+            rtrim((string) config('services.public_site.url'), '/').'/plan'
         );
 
         $payment = SubscriptionPayment::create([

@@ -20,6 +20,9 @@ return Application::configure(basePath: dirname(__DIR__))
             \App\Http\Middleware\ApiRequestLogger::class,
         ]);
 
+        // Solo la IP del cliente: con el host reenviado, las URLs se generarían con el dominio anterior.
+        $middleware->trustProxies(headers: \Illuminate\Http\Request::HEADER_X_FORWARDED_FOR);
+
         // Alias de middleware para uso en rutas específicas
         $middleware->alias([
             'verified' => \App\Http\Middleware\EnsureEmailIsVerified::class,
@@ -68,6 +71,11 @@ return Application::configure(basePath: dirname(__DIR__))
         });
     })
     ->booted(function (Application $app) {
+        // Las peticiones reenviadas desde el dominio anterior llegan por HTTP interno.
+        if (str_starts_with((string) config('app.url'), 'https://')) {
+            \Illuminate\Support\Facades\URL::forceScheme('https');
+        }
+
         // El SMTP guardado desde el web-admin reemplaza a MAIL_* al crear el mailer.
         $app->afterResolving('mail.manager', fn () => \App\Support\MailSettings::apply());
     })

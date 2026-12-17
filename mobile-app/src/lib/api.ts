@@ -12,7 +12,7 @@ const getApiBaseUrl = () => {
   }
   
   // Producción
-  return 'https://codexpy.com/odontopacientes/api'
+  return 'https://odontopacientes.com/api'
 }
 
 const API_BASE_URL = getApiBaseUrl()

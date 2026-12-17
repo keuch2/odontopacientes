@@ -1,11 +1,10 @@
 import axios from 'axios'
 
-// Base URL de la API — runtime detection (igual patrón que web-admin).
+// En producción la API está en el mismo dominio que el sitio.
 const _host = typeof window !== 'undefined' ? window.location.hostname : ''
-const API_BASE_URL =
-  _host === 'codexpy.com'
-    ? window.location.protocol + '//codexpy.com/odontopacientes/api'
-    : 'http://localhost/odontopacientes/backend/public/api'
+const API_BASE_URL = /(^|\.)odontopacientes\.com$/.test(_host)
+  ? `${window.location.origin}/api`
+  : 'http://localhost/odontopacientes/backend/public/api'
 
 // Clave de persistencia propia, distinta a la del web-admin ('odonto-auth')
 // para que ambos sitios puedan convivir en el mismo dominio sin pisarse.

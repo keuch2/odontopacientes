@@ -51,7 +51,7 @@ export default function LoginPage() {
         <div className="text-center">
           <div className="mx-auto mb-6">
             <img 
-              src="/odontopacientes/web-admin/logo-app.png" 
+              src="/web-admin/logo-app.png" 
               alt="OdontoPacientes" 
               className="h-20 mx-auto"
             />

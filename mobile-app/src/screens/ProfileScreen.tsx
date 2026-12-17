@@ -14,7 +14,7 @@ export default function ProfileScreen() {
     try {
       navigation.navigate('PrivacyPolicy')
     } catch {
-      Linking.openURL('https://codexpy.com/odontopacientes/privacidad.html').catch(() => {})
+      Linking.openURL('https://odontopacientes.com/privacidad.html').catch(() => {})
     }
   }
 

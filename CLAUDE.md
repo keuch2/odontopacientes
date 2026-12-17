@@ -78,7 +78,7 @@ pnpm gen:types        # Generate TypeScript types from OpenAPI spec
 - **`backend/`** — Laravel 11 REST API (PHP 8.3, MySQL, Sanctum auth)
 - **`mobile-app/`** — React Native + Expo 54 (TypeScript, React Native Paper / MD3)
 - **`web-admin/`** — React 18 + Vite (TypeScript, Tailwind CSS)
-- **`web-public/`** — React 18 + Vite public site (registration, login, profile, Premium payment), served at `/odontopacientes/app/`
+- **`web-public/`** — React 18 + Vite public site (registration, login, profile, Premium payment), served at `/app/`
 - **`shared/`** — OpenAPI specs and shared TypeScript types
 
 Do not edit `backend-build/`, `web-admin-build/` or `mobile-app-backup/`, which are stale copies. `backend/routes/api_broken.php` and `backend/routes/test.php` are not loaded by the app.
@@ -115,7 +115,7 @@ Básico is read-only and hides patient contact details. Premium has full access,
 ### API Client
 - **Mobile:** `mobile-app/src/lib/api.ts` — canonical API client (note: `src/services/api.ts` is a deprecated duplicate, avoid using it)
 - **Web:** `web-admin/src/lib/api.ts`, `web-public/src/lib/api.ts`
-- Base URL resolved dynamically: production uses `https://codexpy.com/odontopacientes/api`, dev uses localhost
+- Base URL resolved dynamically: production uses `https://odontopacientes.com/api` (the web apps use their own origin), dev uses localhost
 - **Mobile `.env` points at production and overrides the dev default** in `app.config.js`, so a local `expo start` hits the production API unless `EXPO_PUBLIC_API_URL` is changed. `.env.development` sets `API_URL`, which `getApiUrl()` does not read.
 
 ### Navigation (Mobile)
@@ -152,15 +152,16 @@ If a feature requires a different version, use polyfills, alternative libraries,
 
 ## Production Server
 
-- **URL:** `https://codexpy.com/odontopacientes/`
-- **API base:** `https://codexpy.com/odontopacientes/api`
+- **URL:** `https://odontopacientes.com/` (redirects to `/app/`)
+- **API base:** `https://odontopacientes.com/api`
 - **SSH:** `ssh -p5221 root@200.58.105.211`
 - **SSH password:** stored in team password manager (use `python3 subprocess` to avoid shell escaping issues with special chars)
 - **PHP CLI for artisan:** `/opt/php8-3/bin/php-cli` (NOT `/opt/php8-3/bin/php` which is CGI mode)
-- **Backend path on server:** `/home/codexpy/odontopacientes/backend`
-- **Repo path on server:** `/home/codexpy/odontopacientes`
-- **Web root:** Apache serves `/home/codexpy/public_html/odontopacientes/` (a stub `index.php` loads Laravel), not `backend/public/`. New static files in `backend/public/` need a symlink from the web root, or requests fall through to Laravel and return 404.
-- **Web apps:** web-admin at `/odontopacientes/web-admin/`, public site at `/odontopacientes/app/`.
+- **Backend path on server:** `/home/odonto/odontopacientes/backend` (files owned by `odonto`, the user PHP runs as)
+- **Repo path on server:** `/home/odonto/odontopacientes`
+- **Web root:** Apache serves `/home/odonto/public_html/` (a stub `index.php` loads Laravel), not `backend/public/`. New static files in `backend/public/` need a symlink from the web root, or requests fall through to Laravel and return 404.
+- **Web apps:** web-admin at `/web-admin/`, public site at `/app/`.
+- **Old URL:** `codexpy.com/odontopacientes` must keep working: app versions up to 1.0.3 have it hardcoded and cannot receive OTA updates. Its `.htaccess` (`/home/codexpy/public_html/odontopacientes/`) proxies the API, storage and privacy page to the new domain over internal HTTP, and redirects the web apps. Because of that proxy, `TRUSTED_PROXIES` in the production `.env` lists the server's own IPs, and URLs are forced to `https` when `APP_URL` is.
 
 ### `deploy.sh`
 Local-only and gitignored: never commit it or copy it to the server. It reads `SSH_PASSWORD` and `DB_PASSWORD` from a private secrets file outside the repo (`ODONTO_SECRETS_FILE` overrides the path).
@@ -181,7 +182,7 @@ subprocess.run(
     ['sshpass', '-p', 'PASSWORD', 'ssh', '-p5221',
      '-o', 'StrictHostKeyChecking=no', '-o', 'PubkeyAuthentication=no',
      'root@200.58.105.211',
-     'cd /home/codexpy/odontopacientes && git pull origin main'],
+     'cd /home/odonto/odontopacientes && git pull origin main && chown -R odonto:odonto .'],
     timeout=30
 )
 "
@@ -192,10 +193,12 @@ subprocess.run(
 
 ### Deploying mobile app (OTA update)
 Each `eas.json` build profile has a channel of the same name. Builds up to 1.0.3 have no channel and cannot receive OTA updates. An update only reaches builds with the same `runtimeVersion`, which equals the app version (`version` in `app.config.js`).
+
+Mobile changes ship as an OTA update to the `production` branch, without a new store version. Do not bump `version` in `app.config.js` (the App Store build is 1.0.4): a different value would leave installed apps without the update. A store build is only needed for native changes.
 ```bash
 cd mobile-app
 # Verify .env has production API URL:
-# EXPO_PUBLIC_API_URL=https://codexpy.com/odontopacientes/api
+# EXPO_PUBLIC_API_URL=https://odontopacientes.com/api
 eas update --branch production --message "description"
 ```
 

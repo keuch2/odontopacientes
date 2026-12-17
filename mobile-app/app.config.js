@@ -21,7 +21,7 @@ const getApiUrl = () => {
   }
 
   // Preview y producción usan siempre la API de producción
-  return 'https://codexpy.com/odontopacientes/api';
+  return 'https://odontopacientes.com/api';
 };
 
 const getAppName = () => {

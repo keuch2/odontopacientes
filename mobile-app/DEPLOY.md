@@ -109,7 +109,7 @@ eas login
 
 ```bash
 # mobile-app/.env debe tener:
-EXPO_PUBLIC_API_URL=https://codexpy.com/odontopacientes/api
+EXPO_PUBLIC_API_URL=https://odontopacientes.com/api
 ```
 
 ### 3.2 Actualizar la versión
@@ -325,7 +325,7 @@ Para cambios en JavaScript/TypeScript que **no requieren** modificar código nat
 cd mobile-app
 
 # Verificar que .env apunta a producción
-cat .env   # EXPO_PUBLIC_API_URL=https://codexpy.com/odontopacientes/api
+cat .env   # EXPO_PUBLIC_API_URL=https://odontopacientes.com/api
 
 # Publicar actualización OTA
 eas update --branch preview --message "fix: descripción del cambio"
@@ -361,7 +361,7 @@ Convención sugerida:
 ## 9. Checklist final antes de publicar
 
 ### General
-- [ ] `.env` apunta a `https://codexpy.com/odontopacientes/api`
+- [ ] `.env` apunta a `https://odontopacientes.com/api`
 - [ ] Versión actualizada en `app.config.js`
 - [ ] Cambios commiteados y pusheados a `main`
 - [ ] Build de producción generado con EAS sin errores

@@ -22,7 +22,7 @@ const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
               </svg>
             </button>
             <img 
-              src="/odontopacientes/web-admin/logo-app.png" 
+              src="/web-admin/logo-app.png" 
               alt="OdontoPacientes" 
               className="h-10 ml-4"
             />

@@ -79,7 +79,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <p>
           © {new Date().getFullYear()} OdontoPacientes ·{' '}
           <a
-            href="https://codexpy.com/odontopacientes/privacidad.html"
+            href="https://odontopacientes.com/privacidad.html"
             className="text-brand-turquoise hover:underline"
             target="_blank"
             rel="noreferrer"

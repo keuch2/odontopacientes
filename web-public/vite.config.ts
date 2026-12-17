@@ -3,12 +3,12 @@ import react from '@vitejs/plugin-react'
 import path from 'path'
 
 // El sitio público se sirve desde un subdirectorio:
-//   https://codexpy.com/odontopacientes/app/
-// La raíz /odontopacientes/ es el front controller de Laravel (la API), y el
-// web-admin vive en /odontopacientes/web-admin/.
+//   https://odontopacientes.com/app/
+// La raíz / es el front controller de Laravel (la API), y el
+// web-admin vive en /web-admin/.
 // https://vitejs.dev/config/
 export default defineConfig({
-  base: '/odontopacientes/app/',
+  base: '/app/',
   plugins: [react()],
   resolve: {
     alias: {

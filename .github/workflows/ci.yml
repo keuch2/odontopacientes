@@ -35,7 +35,7 @@ jobs:
       working-directory: web-admin
       run: npm run build
       env:
-        VITE_API_URL: https://codexpy.com/odontopacientes/api
+        VITE_API_URL: https://odontopacientes.com/api
 
     - name: Verify build output
       run: ls -la web-admin/dist/

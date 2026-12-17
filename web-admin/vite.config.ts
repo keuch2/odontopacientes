@@ -4,7 +4,7 @@ import path from 'path'
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  base: '/odontopacientes/web-admin/',
+  base: '/web-admin/',
   plugins: [react()],
   resolve: {
     alias: {

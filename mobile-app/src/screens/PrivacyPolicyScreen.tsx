@@ -8,7 +8,7 @@ import { AppButton } from '../components/ui/AppButton'
 import { colors } from '../theme/colors'
 import { spacing } from '../theme/spacing'
 
-const FULL_POLICY_URL = 'https://codexpy.com/odontopacientes/privacidad.html'
+const FULL_POLICY_URL = 'https://odontopacientes.com/privacidad.html'
 
 export default function PrivacyPolicyScreen() {
   const navigation = useNavigation<any>()
@@ -38,7 +38,7 @@ export default function PrivacyPolicyScreen() {
           OdontoPacientes es una aplicación destinada a estudiantes y docentes
           de odontología para gestionar pacientes y procedimientos clínicos en
           el marco académico de una cátedra universitaria. El responsable del
-          tratamiento es OdontoPacientes (codexpy.com/odontopacientes).
+          tratamiento es OdontoPacientes (odontopacientes.com).
         </Section>
 
         <Section title="2. Qué datos recolectamos">
@@ -114,7 +114,7 @@ Para ejercerlos, contáctanos a: privacidad@codexpy.com`}
           {`Para cualquier consulta relacionada con privacidad:
 
 📧 privacidad@codexpy.com
-🌐 codexpy.com/odontopacientes`}
+🌐 odontopacientes.com`}
         </Section>
 
         <View style={styles.footer}>

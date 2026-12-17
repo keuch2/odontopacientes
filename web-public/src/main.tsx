@@ -14,7 +14,7 @@ const queryClient = new QueryClient({
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <BrowserRouter basename="/odontopacientes/app">
+    <BrowserRouter basename="/app">
       <QueryClientProvider client={queryClient}>
         <App />
       </QueryClientProvider>

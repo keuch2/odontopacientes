@@ -132,7 +132,7 @@ export default function RegisterPage() {
             onChange={(e) => setAcceptPrivacy(e.target.checked)} />
           <span>
             Acepto la{' '}
-            <a href="https://codexpy.com/odontopacientes/privacidad.html" target="_blank"
+            <a href="https://odontopacientes.com/privacidad.html" target="_blank"
               rel="noreferrer" className="text-brand-turquoise hover:underline">
               política de privacidad
             </a>.
